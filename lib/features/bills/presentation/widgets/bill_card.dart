@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:credbills/core/utils/color_utils.dart';
+import 'package:credbills/features/bills/presentation/widgets/flipper_text.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/bill_model.dart';
 
@@ -147,9 +148,28 @@ Widget _buildLogo() {
     );
   }
 
-  Widget _buildStatus() {
+Widget _buildStatus() {
+    const buttonWidth = 120.0;
+
+    if (bill.flipperConfig != null) {
+      return SizedBox(
+        width: buttonWidth,
+        child: Center(
+          child: FlipperTextWidget(
+            config: bill.flipperConfig!,
+            fallbackText: bill.status,
+            textStyle: const TextStyle(
+              fontSize: 10,
+              color: Colors.red,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+        ),
+      );
+    }
+
     return SizedBox(
-      width: 120,
+      width: buttonWidth,
       child: Center(
         child: Text(
           bill.status.toLowerCase(),
@@ -165,7 +185,6 @@ Widget _buildLogo() {
       ),
     );
   }
-
   String _formatAmount(String amount) {
     String cleanAmount = amount.replaceAll(RegExp(r'[₹,\s]'), '');
     double? value = double.tryParse(cleanAmount);
