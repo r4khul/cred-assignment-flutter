@@ -133,7 +133,7 @@ Widget _buildLogo() {
       ),
       child: Center(
         child: Text(
-          'Pay ${bill.amount}',
+          'Pay ${_formatAmount(bill.amount)}',
           style: const TextStyle(
             color: Colors.white,
             fontSize: 12,
@@ -164,5 +164,28 @@ Widget _buildLogo() {
         ),
       ),
     );
+  }
+
+  String _formatAmount(String amount) {
+    String cleanAmount = amount.replaceAll(RegExp(r'[₹,\s]'), '');
+    double? value = double.tryParse(cleanAmount);
+
+    if (value == null) return amount;
+
+    if (value >= 10000000) {
+      double crores = value / 10000000;
+      return crores % 1 == 0
+          ? '₹${crores.toInt()}Cr'
+          : '₹${crores.toStringAsFixed(2)}Cr';
+    } else if (value >= 100000) {
+      double lakhs = value / 100000;
+      return lakhs % 1 == 0
+          ? '₹${lakhs.toInt()}L'
+          : '₹${lakhs.toStringAsFixed(2)}L';
+    } else {
+      return value % 1 == 0
+          ? '₹${value.toInt()}'
+          : '₹${value.toStringAsFixed(2)}';
+    }
   }
 }
