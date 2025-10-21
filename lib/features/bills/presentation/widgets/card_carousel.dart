@@ -247,8 +247,182 @@ Widget _buildCardStack() {
     );
   }
 
-  List<Widget> _buildCardLayers() {
-    return [Container()];
+List<Widget> _buildCardLayers() {
+    final int len = _effectiveMaxCards;
+
+    List<double> slotYs = [
+      0.0,
+      _bottomPos,
+      _bottomPos + _stackOffset * 2,
+      _bottomPos + _stackOffset * 3.5,
+    ];
+
+    List<double> slotScales = [1.0, 1.0, 0.97, 0.94];
+    List<double> slotZs = [10.0, 5.0, 1.0, -3.0];
+
+    List<Widget> cards = [];
+
+    if (!_isAnimating && _dragOffset == 0) {
+      for (int slot = 3; slot >= 0; slot--) {
+        double y = slotYs[slot];
+        double scale = slot <= 1 ? 1.0 : slotScales[slot];
+        double z = slotZs[slot];
+        int stackPos = slot >= 2 ? slot - 2 : 0;
+        int cardIdx = (_currentIndex + slot) % len;
+        cards.add(_buildTransformedCard(cardIdx, y, scale, z, 0.0, stackPos));
+      }
+    } else {
+      double progress;
+      bool isUpSwipe;
+      int newC;
+      if (_isAnimating) {
+        progress = _animation.value;
+        isUpSwipe = _isDraggingUp;
+        newC = isUpSwipe
+            ? (_currentIndex + 1) % len
+            : (_currentIndex - 1 + len) % len;
+      } else {
+        progress = (_dragOffset.abs() / _bottomPos).clamp(0.0, 1.0);
+        isUpSwipe = _dragOffset < 0;
+        newC = isUpSwipe
+            ? (_currentIndex + 1) % len
+            : (_currentIndex - 1 + len) % len;
+      }
+
+      List<Map<String, dynamic>> animInfos = _buildAnimationLayers(
+        progress,
+        newC,
+        _currentIndex,
+        len,
+        slotYs,
+        slotScales,
+        slotZs,
+        isUpSwipe,
+      );
+
+      animInfos.sort((a, b) => (a['z'] as double).compareTo(b['z'] as double));
+
+      for (var info in animInfos) {
+        cards.add(
+          _buildTransformedCard(
+            info['idx'] as int,
+            info['y'] as double,
+            info['scale'] as double,
+            info['z'] as double,
+            info['tilt'] as double,
+            info['stackPos'] as int,
+          ),
+        );
+      }
+    }
+
+    return cards;
+  }
+
+  List<Map<String, dynamic>> _buildAnimationLayers(
+    double progress,
+    int newCurrent,
+    int oldCurrent,
+    int len,
+    List<double> slotYs,
+    List<double> slotScales,
+    List<double> slotZs,
+    bool isUpSwipe,
+  ) {
+    final animInfos = <Map<String, dynamic>>[];
+    const int numSlots = 4;
+    final newIndices = <int>{};
+
+    for (int k = 0; k < numSlots; k++) {
+      final idx = (newCurrent + k) % len;
+      newIndices.add(idx);
+      final oldRel = ((idx - oldCurrent + len) % len).toInt();
+
+      final double oldY;
+      final double oldS;
+      final double oldZ;
+      if (oldRel > 3) {
+        oldY = slotYs[3] + _stackOffset;
+        oldS = slotScales[3] - 0.02;
+        oldZ = slotZs[3] - 5.0;
+      } else {
+        oldY = slotYs[oldRel];
+        oldS = slotScales[oldRel];
+        oldZ = slotZs[oldRel];
+      }
+
+      final newY = slotYs[k];
+      final newS = slotScales[k];
+      final newZ = slotZs[k];
+
+      final y = _smoothEase(progress, oldY, newY);
+      final s = _smoothEase(progress, oldS, newS);
+      final z = _smoothEase(progress, oldZ, newZ);
+      final stackP = k >= 2 ? k - 2 : 0;
+
+      animInfos.add({
+        'idx': idx,
+        'y': y,
+        'scale': s,
+        'z': z,
+        'tilt': 0.0,
+        'stackPos': stackP,
+      });
+    }
+
+    final int outIdx;
+    final int oldRelOut;
+    if (isUpSwipe) {
+      outIdx = oldCurrent % len;
+      oldRelOut = 0;
+    } else {
+      outIdx = (oldCurrent + 3) % len;
+      oldRelOut = 3;
+    }
+
+    if (!newIndices.contains(outIdx)) {
+      final oldY = slotYs[oldRelOut];
+      final oldScale = slotScales[oldRelOut];
+      final oldZ = slotZs[oldRelOut];
+      final targetY = slotYs[3] + _stackOffset;
+      final targetScale = slotScales[3] - 0.02;
+      final targetZ = slotZs[3] - 5.0;
+
+      final y = _smoothEase(progress, oldY, targetY);
+      final sc = _smoothEase(progress, oldScale, targetScale);
+      final zz = _smoothEase(progress, oldZ, targetZ);
+
+      animInfos.add({
+        'idx': outIdx,
+        'y': y,
+        'scale': sc,
+        'z': zz,
+        'tilt': 0.0,
+        'stackPos': 2,
+      });
+    }
+    return animInfos;
+  }
+
+  double _smoothEase(double t, double start, double end) {
+    double easeOutQuart = 1.0 - pow(1.0 - t, 4.0);
+    double easeOutExpo = t == 1.0 ? 1.0 : 1.0 - pow(2.0, -8.0 * t);
+    double easeOutCirc = sqrt(1.0 - pow(t - 1.0, 2.0));
+
+    double blended =
+        (0.3 * easeOutQuart) + (0.4 * easeOutExpo) + (0.3 * easeOutCirc);
+    return start + (end - start) * blended;
+  }
+
+  Widget _buildTransformedCard(
+    int idx,
+    double y,
+    double scale,
+    double z,
+    double rotateX,
+    int stackPosition,
+  ) {
+    return Container();
   }
 }
 
