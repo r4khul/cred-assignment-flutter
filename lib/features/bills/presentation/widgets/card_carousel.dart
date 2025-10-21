@@ -422,7 +422,27 @@ List<Widget> _buildCardLayers() {
     double rotateX,
     int stackPosition,
   ) {
-    return Container();
+    final matrix = Matrix4.identity()
+      ..setEntry(3, 2, 0.0006)
+      ..translate(0.0, 0.0, z)
+      ..rotateX(rotateX)
+      ..scale(scale);
+
+    return Positioned(
+      top: y,
+      left: 0,
+      right: 0,
+      child: RepaintBoundary(
+        child: Transform(
+          alignment: Alignment.topCenter,
+          transform: matrix,
+          child: BillCard(
+            bill: widget.bills[idx],
+            stackPosition: stackPosition,
+          ),
+        ),
+      ),
+    );
   }
 }
 
