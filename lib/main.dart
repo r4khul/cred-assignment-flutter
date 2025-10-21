@@ -27,8 +27,8 @@ class CredBillsApp extends StatelessWidget {
         ),
         body: ListView(
           children: const [
-            BillCard(name: 'HDFC Bank', account: 'XXXX 1234'),
-            BillCard(name: 'VIL', account: 'John Doe'),
+            BillCard(name: 'HDFC Bank', account: 'XXXX 1234', amount: "23,000"),
+            BillCard(name: 'VIL', account: 'XXXX 4321', amount: "200"),
           ],
         ),
       ),

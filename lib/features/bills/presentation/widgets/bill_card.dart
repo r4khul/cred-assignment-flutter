@@ -3,8 +3,14 @@ import 'package:flutter/material.dart';
 class BillCard extends StatelessWidget {
   final String name;
   final String account;
+  final String amount;
 
-  const BillCard({super.key, required this.name, required this.account});
+  const BillCard({
+    super.key,
+    required this.name,
+    required this.account,
+    required this.amount,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +57,21 @@ class BillCard extends StatelessWidget {
                     style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   ),
                 ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+              decoration: BoxDecoration(
+                color: Colors.black,
+                borderRadius: BorderRadius.circular(2),
+              ),
+              child: Text(
+                'Pay $amount',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
