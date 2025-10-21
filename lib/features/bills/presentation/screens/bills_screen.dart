@@ -5,8 +5,23 @@ import '../widgets/card_carousel.dart';
 import '../../domain/repositories/bill_repository.dart';
 import '../../data/repositories/bill_repository.dart';
 
-class BillsScreen extends StatelessWidget {
+class BillsScreen extends StatefulWidget {
   const BillsScreen({super.key});
+
+  @override
+  State<BillsScreen> createState() => _BillsScreenState();
+}
+
+class _BillsScreenState extends State<BillsScreen> {
+  final GlobalKey<_BillSectionState> _lessThanTwoKey = GlobalKey();
+  final GlobalKey<_BillSectionState> _moreThanTwoKey = GlobalKey();
+
+  Future<void> _handleRefresh() async {
+    await Future.wait([
+      _lessThanTwoKey.currentState?._provider.refresh(lessThanTwo: true) ?? Future.value(),
+      _moreThanTwoKey.currentState?._provider.refresh(lessThanTwo: false) ?? Future.value(),
+    ]);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,16 +33,20 @@ class BillsScreen extends StatelessWidget {
         foregroundColor: Colors.black,
         elevation: 0,
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const SizedBox(height: 20),
-            _BillSection(lessThanTwo: true),
-            const SizedBox(height: 20),
-            _BillSection(lessThanTwo: false),
-            const SizedBox(height: 20),
-          ],
+      body: RefreshIndicator(
+        onRefresh: _handleRefresh,
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 20),
+              _BillSection(key: _lessThanTwoKey, lessThanTwo: true),
+              const SizedBox(height: 20),
+              _BillSection(key: _moreThanTwoKey, lessThanTwo: false),
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
       ),
     );
@@ -37,7 +56,7 @@ class BillsScreen extends StatelessWidget {
 class _BillSection extends StatefulWidget {
   final bool lessThanTwo;
 
-  const _BillSection({required this.lessThanTwo});
+  const _BillSection({super.key, required this.lessThanTwo});
 
   @override
   State<_BillSection> createState() => _BillSectionState();

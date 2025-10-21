@@ -43,17 +43,29 @@ class BillProvider extends ChangeNotifier {
 
   int? get maxCardCount => _response?.templateProperties.body.cardsAnimationConfig?.count;
 
-  Future<void> fetchBills({required bool lessThanTwo}) async {
-    _setState(BillLoadingState.loading);
+  Future<void> fetchBills({required bool lessThanTwo, bool forceRefresh = false}) async {
+    if (!forceRefresh) {
+      _setState(BillLoadingState.loading);
+    }
 
     try {
-      _response = await _repositoryImpl.fetchBillResponse(lessThanTwo: lessThanTwo);
-      _bills = await _repository.fetchBills(lessThanTwo: lessThanTwo);
+      _response = await _repositoryImpl.fetchBillResponse(
+        lessThanTwo: lessThanTwo,
+        forceRefresh: forceRefresh,
+      );
+      _bills = await _repository.fetchBills(
+        lessThanTwo: lessThanTwo,
+        forceRefresh: forceRefresh,
+      );
       _setState(BillLoadingState.success);
     } catch (e) {
       _errorMessage = e.toString();
       _setState(BillLoadingState.error);
     }
+  }
+
+  Future<void> refresh({required bool lessThanTwo}) async {
+    await fetchBills(lessThanTwo: lessThanTwo, forceRefresh: true);
   }
 
   void _setState(BillLoadingState state) {
@@ -63,6 +75,6 @@ class BillProvider extends ChangeNotifier {
 
   void retry({required bool lessThanTwo}) {
     _errorMessage = null;
-    fetchBills(lessThanTwo: lessThanTwo);
+    fetchBills(lessThanTwo: lessThanTwo, forceRefresh: true);
   }
 }

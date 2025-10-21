@@ -1,4 +1,5 @@
 import 'package:credbills/core/network/api_client.dart';
+import 'package:credbills/core/cache/cache_service.dart';
 import 'package:credbills/features/bills/data/repositories/bill_repository.dart';
 import 'package:credbills/features/bills/domain/repositories/bill_repository.dart' as domain;
 import 'package:credbills/features/bills/presentation/screens/bills_screen.dart';
@@ -15,12 +16,14 @@ class CredBillsApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final apiClient = ApiClient();
-    final repositoryImpl = BillRepositoryImpl(apiClient);
+    final cacheService = CacheService();
+    final repositoryImpl = BillRepositoryImpl(apiClient, cacheService);
 
     return MultiProvider(
       providers: [
         Provider<domain.BillRepository>(create: (_) => repositoryImpl),
         Provider<BillRepositoryImpl>(create: (_) => repositoryImpl),
+        Provider<CacheService>(create: (_) => cacheService),
       ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
