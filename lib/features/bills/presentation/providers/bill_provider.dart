@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
-import '../../data/models/bill_model.dart';
+import '../../domain/entities/bill.dart';
+import '../../domain/repositories/bill_repository.dart';
 import '../../data/models/bill_response.dart';
 import '../../data/repositories/bill_repository.dart';
 
@@ -7,16 +8,17 @@ enum BillLoadingState { idle, loading, success, error }
 
 class BillProvider extends ChangeNotifier {
   final BillRepository _repository;
+  final BillRepositoryImpl _repositoryImpl;
 
-  BillProvider(this._repository);
+  BillProvider(this._repository, this._repositoryImpl);
 
   BillLoadingState _state = BillLoadingState.idle;
-  List<BillModel> _bills = [];
+  List<Bill> _bills = [];
   BillResponse? _response;
   String? _errorMessage;
 
   BillLoadingState get state => _state;
-  List<BillModel> get bills => _bills;
+  List<Bill> get bills => _bills;
   String? get errorMessage => _errorMessage;
   bool get isLoading => _state == BillLoadingState.loading;
   bool get hasError => _state == BillLoadingState.error;
@@ -45,10 +47,8 @@ class BillProvider extends ChangeNotifier {
     _setState(BillLoadingState.loading);
 
     try {
-      _response = await _repository.fetchBillResponse(lessThanTwo: lessThanTwo);
-      _bills = _response!.templateProperties.childList
-          .map((card) => BillModel.fromCardBody(card.templateProperties.body))
-          .toList();
+      _response = await _repositoryImpl.fetchBillResponse(lessThanTwo: lessThanTwo);
+      _bills = await _repository.fetchBills(lessThanTwo: lessThanTwo);
       _setState(BillLoadingState.success);
     } catch (e) {
       _errorMessage = e.toString();

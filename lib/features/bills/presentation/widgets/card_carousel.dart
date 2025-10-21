@@ -1,11 +1,11 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import '../../data/models/bill_model.dart';
+import '../../domain/entities/bill.dart';
 import 'bill_card.dart';
 
 class CardCarousel extends StatefulWidget {
-  final List<BillModel> bills;
+  final List<Bill> bills;
   final double cardHeight;
   final int? animationDurationMs;
   final int? maxVisibleCards;

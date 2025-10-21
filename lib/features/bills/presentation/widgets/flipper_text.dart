@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../../data/models/bill_model.dart';
+import '../../domain/entities/bill.dart';
 
 class FlipperTextWidget extends StatefulWidget {
   final FlipperConfig config;

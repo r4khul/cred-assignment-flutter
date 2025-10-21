@@ -2,13 +2,16 @@ import '../../../../core/network/api_client.dart';
 import '../../../../core/constants/api_constants.dart';
 import '../models/bill_response.dart';
 import '../models/bill_model.dart';
+import '../../domain/entities/bill.dart';
+import '../../domain/repositories/bill_repository.dart' as domain;
 
-class BillRepository {
+class BillRepositoryImpl implements domain.BillRepository {
   final ApiClient _apiClient;
 
-  BillRepository(this._apiClient);
+  BillRepositoryImpl(this._apiClient);
 
-  Future<List<BillModel>> fetchBills({required bool lessThanTwo}) async {
+  @override
+  Future<List<Bill>> fetchBills({required bool lessThanTwo}) async {
     try {
       final endpoint = lessThanTwo
           ? ApiConstants.lessThanTwoEndpoint
@@ -20,7 +23,7 @@ class BillRepository {
         final billResponse = BillResponse.fromJson(response.data);
 
         return billResponse.templateProperties.childList
-            .map((card) => BillModel.fromCardBody(card.templateProperties.body))
+            .map((card) => BillModel.fromCardBody(card.templateProperties.body).toEntity())
             .toList();
       }
 

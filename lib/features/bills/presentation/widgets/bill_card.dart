@@ -1,11 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:credbills/core/utils/color_utils.dart';
 import 'package:flutter/material.dart';
-import '../../data/models/bill_model.dart';
+import '../../domain/entities/bill.dart';
 import 'flipper_text.dart';
 
 class BillCard extends StatelessWidget {
-  final BillModel bill;
+  final Bill bill;
   final int stackPosition;
 
   const BillCard({super.key, required this.bill, this.stackPosition = 0});

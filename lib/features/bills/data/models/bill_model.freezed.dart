@@ -14,7 +14,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BillModel {
 
- String get name; String get account; String get amount; String get status; String? get logoUrl; String? get logoBgColor; String? get logoShape; FlipperConfig? get flipperConfig; String? get paymentTag;
+ String get name; String get account; String get amount; String get status; String? get logoUrl; String? get logoBgColor; String? get logoShape; FlipperConfigModel? get flipperConfig; String? get paymentTag;
 /// Create a copy of BillModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -45,11 +45,11 @@ abstract mixin class $BillModelCopyWith<$Res>  {
   factory $BillModelCopyWith(BillModel value, $Res Function(BillModel) _then) = _$BillModelCopyWithImpl;
 @useResult
 $Res call({
- String name, String account, String amount, String status, String? logoUrl, String? logoBgColor, String? logoShape, FlipperConfig? flipperConfig, String? paymentTag
+ String name, String account, String amount, String status, String? logoUrl, String? logoBgColor, String? logoShape, FlipperConfigModel? flipperConfig, String? paymentTag
 });
 
 
-$FlipperConfigCopyWith<$Res>? get flipperConfig;
+$FlipperConfigModelCopyWith<$Res>? get flipperConfig;
 
 }
 /// @nodoc
@@ -72,7 +72,7 @@ as String,logoUrl: freezed == logoUrl ? _self.logoUrl : logoUrl // ignore: cast_
 as String?,logoBgColor: freezed == logoBgColor ? _self.logoBgColor : logoBgColor // ignore: cast_nullable_to_non_nullable
 as String?,logoShape: freezed == logoShape ? _self.logoShape : logoShape // ignore: cast_nullable_to_non_nullable
 as String?,flipperConfig: freezed == flipperConfig ? _self.flipperConfig : flipperConfig // ignore: cast_nullable_to_non_nullable
-as FlipperConfig?,paymentTag: freezed == paymentTag ? _self.paymentTag : paymentTag // ignore: cast_nullable_to_non_nullable
+as FlipperConfigModel?,paymentTag: freezed == paymentTag ? _self.paymentTag : paymentTag // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -80,12 +80,12 @@ as String?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$FlipperConfigCopyWith<$Res>? get flipperConfig {
+$FlipperConfigModelCopyWith<$Res>? get flipperConfig {
     if (_self.flipperConfig == null) {
     return null;
   }
 
-  return $FlipperConfigCopyWith<$Res>(_self.flipperConfig!, (value) {
+  return $FlipperConfigModelCopyWith<$Res>(_self.flipperConfig!, (value) {
     return _then(_self.copyWith(flipperConfig: value));
   });
 }
@@ -170,7 +170,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String account,  String amount,  String status,  String? logoUrl,  String? logoBgColor,  String? logoShape,  FlipperConfig? flipperConfig,  String? paymentTag)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String account,  String amount,  String status,  String? logoUrl,  String? logoBgColor,  String? logoShape,  FlipperConfigModel? flipperConfig,  String? paymentTag)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _BillModel() when $default != null:
 return $default(_that.name,_that.account,_that.amount,_that.status,_that.logoUrl,_that.logoBgColor,_that.logoShape,_that.flipperConfig,_that.paymentTag);case _:
@@ -191,7 +191,7 @@ return $default(_that.name,_that.account,_that.amount,_that.status,_that.logoUrl
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String account,  String amount,  String status,  String? logoUrl,  String? logoBgColor,  String? logoShape,  FlipperConfig? flipperConfig,  String? paymentTag)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String account,  String amount,  String status,  String? logoUrl,  String? logoBgColor,  String? logoShape,  FlipperConfigModel? flipperConfig,  String? paymentTag)  $default,) {final _that = this;
 switch (_that) {
 case _BillModel():
 return $default(_that.name,_that.account,_that.amount,_that.status,_that.logoUrl,_that.logoBgColor,_that.logoShape,_that.flipperConfig,_that.paymentTag);case _:
@@ -211,7 +211,7 @@ return $default(_that.name,_that.account,_that.amount,_that.status,_that.logoUrl
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String account,  String amount,  String status,  String? logoUrl,  String? logoBgColor,  String? logoShape,  FlipperConfig? flipperConfig,  String? paymentTag)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String account,  String amount,  String status,  String? logoUrl,  String? logoBgColor,  String? logoShape,  FlipperConfigModel? flipperConfig,  String? paymentTag)?  $default,) {final _that = this;
 switch (_that) {
 case _BillModel() when $default != null:
 return $default(_that.name,_that.account,_that.amount,_that.status,_that.logoUrl,_that.logoBgColor,_that.logoShape,_that.flipperConfig,_that.paymentTag);case _:
@@ -225,8 +225,8 @@ return $default(_that.name,_that.account,_that.amount,_that.status,_that.logoUrl
 /// @nodoc
 
 
-class _BillModel implements BillModel {
-  const _BillModel({required this.name, required this.account, required this.amount, required this.status, this.logoUrl, this.logoBgColor, this.logoShape, this.flipperConfig, this.paymentTag});
+class _BillModel extends BillModel {
+  const _BillModel({required this.name, required this.account, required this.amount, required this.status, this.logoUrl, this.logoBgColor, this.logoShape, this.flipperConfig, this.paymentTag}): super._();
   
 
 @override final  String name;
@@ -236,7 +236,7 @@ class _BillModel implements BillModel {
 @override final  String? logoUrl;
 @override final  String? logoBgColor;
 @override final  String? logoShape;
-@override final  FlipperConfig? flipperConfig;
+@override final  FlipperConfigModel? flipperConfig;
 @override final  String? paymentTag;
 
 /// Create a copy of BillModel
@@ -269,11 +269,11 @@ abstract mixin class _$BillModelCopyWith<$Res> implements $BillModelCopyWith<$Re
   factory _$BillModelCopyWith(_BillModel value, $Res Function(_BillModel) _then) = __$BillModelCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String account, String amount, String status, String? logoUrl, String? logoBgColor, String? logoShape, FlipperConfig? flipperConfig, String? paymentTag
+ String name, String account, String amount, String status, String? logoUrl, String? logoBgColor, String? logoShape, FlipperConfigModel? flipperConfig, String? paymentTag
 });
 
 
-@override $FlipperConfigCopyWith<$Res>? get flipperConfig;
+@override $FlipperConfigModelCopyWith<$Res>? get flipperConfig;
 
 }
 /// @nodoc
@@ -296,7 +296,7 @@ as String,logoUrl: freezed == logoUrl ? _self.logoUrl : logoUrl // ignore: cast_
 as String?,logoBgColor: freezed == logoBgColor ? _self.logoBgColor : logoBgColor // ignore: cast_nullable_to_non_nullable
 as String?,logoShape: freezed == logoShape ? _self.logoShape : logoShape // ignore: cast_nullable_to_non_nullable
 as String?,flipperConfig: freezed == flipperConfig ? _self.flipperConfig : flipperConfig // ignore: cast_nullable_to_non_nullable
-as FlipperConfig?,paymentTag: freezed == paymentTag ? _self.paymentTag : paymentTag // ignore: cast_nullable_to_non_nullable
+as FlipperConfigModel?,paymentTag: freezed == paymentTag ? _self.paymentTag : paymentTag // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -305,32 +305,32 @@ as String?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$FlipperConfigCopyWith<$Res>? get flipperConfig {
+$FlipperConfigModelCopyWith<$Res>? get flipperConfig {
     if (_self.flipperConfig == null) {
     return null;
   }
 
-  return $FlipperConfigCopyWith<$Res>(_self.flipperConfig!, (value) {
+  return $FlipperConfigModelCopyWith<$Res>(_self.flipperConfig!, (value) {
     return _then(_self.copyWith(flipperConfig: value));
   });
 }
 }
 
 /// @nodoc
-mixin _$FlipperConfig {
+mixin _$FlipperConfigModel {
 
  List<String> get texts; Duration get displayDuration; int get flipCount;
-/// Create a copy of FlipperConfig
+/// Create a copy of FlipperConfigModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$FlipperConfigCopyWith<FlipperConfig> get copyWith => _$FlipperConfigCopyWithImpl<FlipperConfig>(this as FlipperConfig, _$identity);
+$FlipperConfigModelCopyWith<FlipperConfigModel> get copyWith => _$FlipperConfigModelCopyWithImpl<FlipperConfigModel>(this as FlipperConfigModel, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlipperConfig&&const DeepCollectionEquality().equals(other.texts, texts)&&(identical(other.displayDuration, displayDuration) || other.displayDuration == displayDuration)&&(identical(other.flipCount, flipCount) || other.flipCount == flipCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is FlipperConfigModel&&const DeepCollectionEquality().equals(other.texts, texts)&&(identical(other.displayDuration, displayDuration) || other.displayDuration == displayDuration)&&(identical(other.flipCount, flipCount) || other.flipCount == flipCount));
 }
 
 
@@ -339,15 +339,15 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'FlipperConfig(texts: $texts, displayDuration: $displayDuration, flipCount: $flipCount)';
+  return 'FlipperConfigModel(texts: $texts, displayDuration: $displayDuration, flipCount: $flipCount)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $FlipperConfigCopyWith<$Res>  {
-  factory $FlipperConfigCopyWith(FlipperConfig value, $Res Function(FlipperConfig) _then) = _$FlipperConfigCopyWithImpl;
+abstract mixin class $FlipperConfigModelCopyWith<$Res>  {
+  factory $FlipperConfigModelCopyWith(FlipperConfigModel value, $Res Function(FlipperConfigModel) _then) = _$FlipperConfigModelCopyWithImpl;
 @useResult
 $Res call({
  List<String> texts, Duration displayDuration, int flipCount
@@ -358,14 +358,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$FlipperConfigCopyWithImpl<$Res>
-    implements $FlipperConfigCopyWith<$Res> {
-  _$FlipperConfigCopyWithImpl(this._self, this._then);
+class _$FlipperConfigModelCopyWithImpl<$Res>
+    implements $FlipperConfigModelCopyWith<$Res> {
+  _$FlipperConfigModelCopyWithImpl(this._self, this._then);
 
-  final FlipperConfig _self;
-  final $Res Function(FlipperConfig) _then;
+  final FlipperConfigModel _self;
+  final $Res Function(FlipperConfigModel) _then;
 
-/// Create a copy of FlipperConfig
+/// Create a copy of FlipperConfigModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? texts = null,Object? displayDuration = null,Object? flipCount = null,}) {
   return _then(_self.copyWith(
@@ -379,8 +379,8 @@ as int,
 }
 
 
-/// Adds pattern-matching-related methods to [FlipperConfig].
-extension FlipperConfigPatterns on FlipperConfig {
+/// Adds pattern-matching-related methods to [FlipperConfigModel].
+extension FlipperConfigModelPatterns on FlipperConfigModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -393,10 +393,10 @@ extension FlipperConfigPatterns on FlipperConfig {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _FlipperConfig value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _FlipperConfigModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _FlipperConfig() when $default != null:
+case _FlipperConfigModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -415,10 +415,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _FlipperConfig value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _FlipperConfigModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _FlipperConfig():
+case _FlipperConfigModel():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -436,10 +436,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _FlipperConfig value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _FlipperConfigModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _FlipperConfig() when $default != null:
+case _FlipperConfigModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -459,7 +459,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<String> texts,  Duration displayDuration,  int flipCount)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _FlipperConfig() when $default != null:
+case _FlipperConfigModel() when $default != null:
 return $default(_that.texts,_that.displayDuration,_that.flipCount);case _:
   return orElse();
 
@@ -480,7 +480,7 @@ return $default(_that.texts,_that.displayDuration,_that.flipCount);case _:
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<String> texts,  Duration displayDuration,  int flipCount)  $default,) {final _that = this;
 switch (_that) {
-case _FlipperConfig():
+case _FlipperConfigModel():
 return $default(_that.texts,_that.displayDuration,_that.flipCount);case _:
   throw StateError('Unexpected subclass');
 
@@ -500,7 +500,7 @@ return $default(_that.texts,_that.displayDuration,_that.flipCount);case _:
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<String> texts,  Duration displayDuration,  int flipCount)?  $default,) {final _that = this;
 switch (_that) {
-case _FlipperConfig() when $default != null:
+case _FlipperConfigModel() when $default != null:
 return $default(_that.texts,_that.displayDuration,_that.flipCount);case _:
   return null;
 
@@ -512,8 +512,8 @@ return $default(_that.texts,_that.displayDuration,_that.flipCount);case _:
 /// @nodoc
 
 
-class _FlipperConfig implements FlipperConfig {
-  const _FlipperConfig({required final  List<String> texts, required this.displayDuration, required this.flipCount}): _texts = texts;
+class _FlipperConfigModel extends FlipperConfigModel {
+  const _FlipperConfigModel({required final  List<String> texts, required this.displayDuration, required this.flipCount}): _texts = texts,super._();
   
 
  final  List<String> _texts;
@@ -526,17 +526,17 @@ class _FlipperConfig implements FlipperConfig {
 @override final  Duration displayDuration;
 @override final  int flipCount;
 
-/// Create a copy of FlipperConfig
+/// Create a copy of FlipperConfigModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$FlipperConfigCopyWith<_FlipperConfig> get copyWith => __$FlipperConfigCopyWithImpl<_FlipperConfig>(this, _$identity);
+_$FlipperConfigModelCopyWith<_FlipperConfigModel> get copyWith => __$FlipperConfigModelCopyWithImpl<_FlipperConfigModel>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FlipperConfig&&const DeepCollectionEquality().equals(other._texts, _texts)&&(identical(other.displayDuration, displayDuration) || other.displayDuration == displayDuration)&&(identical(other.flipCount, flipCount) || other.flipCount == flipCount));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _FlipperConfigModel&&const DeepCollectionEquality().equals(other._texts, _texts)&&(identical(other.displayDuration, displayDuration) || other.displayDuration == displayDuration)&&(identical(other.flipCount, flipCount) || other.flipCount == flipCount));
 }
 
 
@@ -545,15 +545,15 @@ int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(
 
 @override
 String toString() {
-  return 'FlipperConfig(texts: $texts, displayDuration: $displayDuration, flipCount: $flipCount)';
+  return 'FlipperConfigModel(texts: $texts, displayDuration: $displayDuration, flipCount: $flipCount)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$FlipperConfigCopyWith<$Res> implements $FlipperConfigCopyWith<$Res> {
-  factory _$FlipperConfigCopyWith(_FlipperConfig value, $Res Function(_FlipperConfig) _then) = __$FlipperConfigCopyWithImpl;
+abstract mixin class _$FlipperConfigModelCopyWith<$Res> implements $FlipperConfigModelCopyWith<$Res> {
+  factory _$FlipperConfigModelCopyWith(_FlipperConfigModel value, $Res Function(_FlipperConfigModel) _then) = __$FlipperConfigModelCopyWithImpl;
 @override @useResult
 $Res call({
  List<String> texts, Duration displayDuration, int flipCount
@@ -564,17 +564,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$FlipperConfigCopyWithImpl<$Res>
-    implements _$FlipperConfigCopyWith<$Res> {
-  __$FlipperConfigCopyWithImpl(this._self, this._then);
+class __$FlipperConfigModelCopyWithImpl<$Res>
+    implements _$FlipperConfigModelCopyWith<$Res> {
+  __$FlipperConfigModelCopyWithImpl(this._self, this._then);
 
-  final _FlipperConfig _self;
-  final $Res Function(_FlipperConfig) _then;
+  final _FlipperConfigModel _self;
+  final $Res Function(_FlipperConfigModel) _then;
 
-/// Create a copy of FlipperConfig
+/// Create a copy of FlipperConfigModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? texts = null,Object? displayDuration = null,Object? flipCount = null,}) {
-  return _then(_FlipperConfig(
+  return _then(_FlipperConfigModel(
 texts: null == texts ? _self._texts : texts // ignore: cast_nullable_to_non_nullable
 as List<String>,displayDuration: null == displayDuration ? _self.displayDuration : displayDuration // ignore: cast_nullable_to_non_nullable
 as Duration,flipCount: null == flipCount ? _self.flipCount : flipCount // ignore: cast_nullable_to_non_nullable

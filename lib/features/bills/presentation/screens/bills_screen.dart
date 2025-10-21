@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/bill_provider.dart';
 import '../widgets/card_carousel.dart';
+import '../../domain/repositories/bill_repository.dart';
 import '../../data/repositories/bill_repository.dart';
 
 class BillsScreen extends StatelessWidget {
@@ -48,7 +49,10 @@ class _BillSectionState extends State<_BillSection> {
   @override
   void initState() {
     super.initState();
-    _provider = BillProvider(context.read<BillRepository>());
+    _provider = BillProvider(
+      context.read<BillRepository>(),
+      context.read<BillRepositoryImpl>(),
+    );
     _provider.fetchBills(lessThanTwo: widget.lessThanTwo);
   }
 

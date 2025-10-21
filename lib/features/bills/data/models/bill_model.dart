@@ -1,10 +1,13 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'bill_response.dart';
+import '../../domain/entities/bill.dart' as entity;
 
 part 'bill_model.freezed.dart';
 
 @freezed
 abstract class BillModel with _$BillModel {
+  const BillModel._();
+
   const factory BillModel({
     required String name,
     required String account,
@@ -13,12 +16,12 @@ abstract class BillModel with _$BillModel {
     String? logoUrl,
     String? logoBgColor,
     String? logoShape,
-    FlipperConfig? flipperConfig,
+    FlipperConfigModel? flipperConfig,
     String? paymentTag,
   }) = _BillModel;
 
   factory BillModel.fromCardBody(CardBody body) {
-    FlipperConfig? config;
+    FlipperConfigModel? config;
 
     if (body.flipperConfig != null) {
       final texts = [
@@ -28,7 +31,7 @@ abstract class BillModel with _$BillModel {
       ];
 
       if (texts.isNotEmpty) {
-        config = FlipperConfig(
+        config = FlipperConfigModel(
           texts: texts,
           displayDuration: Duration(
             milliseconds: body.flipperConfig!.flipDelay,
@@ -50,13 +53,37 @@ abstract class BillModel with _$BillModel {
       paymentTag: body.paymentTag,
     );
   }
+
+  entity.Bill toEntity() {
+    return entity.Bill(
+      name: name,
+      account: account,
+      amount: amount,
+      status: status,
+      logoUrl: logoUrl,
+      logoBgColor: logoBgColor,
+      logoShape: logoShape,
+      flipperConfig: flipperConfig?.toEntity(),
+      paymentTag: paymentTag,
+    );
+  }
 }
 
 @freezed
-abstract class FlipperConfig with _$FlipperConfig {
-  const factory FlipperConfig({
+abstract class FlipperConfigModel with _$FlipperConfigModel {
+  const FlipperConfigModel._();
+
+  const factory FlipperConfigModel({
     required List<String> texts,
     required Duration displayDuration,
     required int flipCount,
-  }) = _FlipperConfig;
+  }) = _FlipperConfigModel;
+
+  entity.FlipperConfig toEntity() {
+    return entity.FlipperConfig(
+      texts: texts,
+      displayDuration: displayDuration,
+      flipCount: flipCount,
+    );
+  }
 }

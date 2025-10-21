@@ -1,5 +1,6 @@
 import 'package:credbills/core/network/api_client.dart';
 import 'package:credbills/features/bills/data/repositories/bill_repository.dart';
+import 'package:credbills/features/bills/domain/repositories/bill_repository.dart' as domain;
 import 'package:credbills/features/bills/presentation/screens/bills_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -13,8 +14,14 @@ class CredBillsApp extends StatelessWidget {
   const CredBillsApp({super.key});
   @override
   Widget build(BuildContext context) {
-    return Provider(
-      create: (_) => BillRepository(ApiClient()),
+    final apiClient = ApiClient();
+    final repositoryImpl = BillRepositoryImpl(apiClient);
+
+    return MultiProvider(
+      providers: [
+        Provider<domain.BillRepository>(create: (_) => repositoryImpl),
+        Provider<BillRepositoryImpl>(create: (_) => repositoryImpl),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'TaskFlow Bills',
