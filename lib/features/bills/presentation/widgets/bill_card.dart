@@ -90,22 +90,25 @@ Widget _buildLogo() {
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(20),
-          child: CachedNetworkImage(
-            imageUrl: bill.logoUrl!,
-            fit: BoxFit.contain,
-            placeholder: (context, url) => Container(
-              color: bgColor,
-              child: const Center(
-                child: SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(strokeWidth: 2),
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CachedNetworkImage(
+              imageUrl: bill.logoUrl!,
+              fit: BoxFit.contain,
+              placeholder: (context, url) => Container(
+                color: bgColor,
+                child: const Center(
+                  child: SizedBox(
+                    width: 16,
+                    height: 16,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
                 ),
               ),
-            ),
-            errorWidget: (context, url, error) => Container(
-              color: bgColor,
-              child: const Icon(Icons.image_not_supported_outlined, size: 20),
+              errorWidget: (context, url, error) => Container(
+                color: bgColor,
+                child: const Icon(Icons.image_not_supported_outlined, size: 20),
+              ),
             ),
           ),
         ),
