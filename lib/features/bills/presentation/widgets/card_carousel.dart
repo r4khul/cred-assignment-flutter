@@ -201,7 +201,7 @@ class _CardCarouselState extends State<CardCarousel>
     );
   }
 
-  Widget _buildCardStack() {
+Widget _buildCardStack() {
     if (!_showCarousel) {
       final cardsToShow = widget.bills.take(_effectiveMaxCards).toList();
       return Column(
@@ -209,12 +209,46 @@ class _CardCarouselState extends State<CardCarousel>
       );
     }
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Center(
-        child: Text('Carousel mode - ${widget.bills.length} cards'),
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onVerticalDragStart: _onVerticalDragStart,
+      onVerticalDragUpdate: _onVerticalDragUpdate,
+      onVerticalDragEnd: _onVerticalDragEnd,
+      child: Container(
+        height: (_bottomPos * 2) + _stackOffset * 2 + 60,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.08),
+                blurRadius: 15.0,
+                offset: const Offset(0, 2),
+              ),
+              BoxShadow(
+                color: Colors.grey.withOpacity(0.04),
+                blurRadius: 25.0,
+                offset: const Offset(0, 4),
+              ),
+            ],
+          ),
+          child: AnimatedBuilder(
+            animation: _animation,
+            builder: (context, _) {
+              return Stack(
+                clipBehavior: Clip.none,
+                children: _buildCardLayers(),
+              );
+            },
+          ),
+        ),
       ),
     );
+  }
+
+  List<Widget> _buildCardLayers() {
+    return [Container()];
   }
 }
 
