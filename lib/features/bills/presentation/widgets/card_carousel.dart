@@ -2,20 +2,31 @@ import 'package:flutter/material.dart';
 import '../../data/models/bill_model.dart';
 import 'bill_card.dart';
 
-class CardCarousel extends StatelessWidget {
+class CardCarousel extends StatefulWidget {
   final List<BillModel> bills;
+  final int? maxVisibleCards;
 
-  const CardCarousel({super.key, required this.bills});
+  const CardCarousel({super.key, required this.bills, this.maxVisibleCards});
+
+  @override
+  State<CardCarousel> createState() => _CardCarouselState();
+}
+
+class _CardCarouselState extends State<CardCarousel> {
+  int get _effectiveMaxCards {
+    if (widget.maxVisibleCards != null && widget.maxVisibleCards! > 0) {
+      return widget.maxVisibleCards!.clamp(1, widget.bills.length);
+    }
+    return widget.bills.length;
+  }
+
+  bool get _showCarousel => _effectiveMaxCards > 2;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildHeader(),
-        const SizedBox(height: 16),
-        Column(children: bills.map((bill) => BillCard(bill: bill)).toList()),
-      ],
+      children: [_buildHeader(), const SizedBox(height: 16), _buildCardStack()],
     );
   }
 
@@ -26,7 +37,7 @@ class CardCarousel extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           Text(
-            'UPCOMING BILLS (${bills.length})',
+            'UPCOMING BILLS (${widget.bills.length})',
             style: TextStyle(
               fontSize: 12,
               color: Colors.grey[600],
@@ -41,6 +52,22 @@ class CardCarousel extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildCardStack() {
+    if (!_showCarousel) {
+      final cardsToShow = widget.bills.take(_effectiveMaxCards).toList();
+      return Column(
+        children: cardsToShow.map((bill) => BillCard(bill: bill)).toList(),
+      );
+    }
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Center(
+        child: Text('Carousel mode - ${widget.bills.length} cards'),
       ),
     );
   }
