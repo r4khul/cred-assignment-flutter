@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:credbills/core/utils/color_utils.dart';
-import 'package:credbills/features/bills/presentation/widgets/flipper_text.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/bill_model.dart';
+import 'flipper_text.dart';
 
 class BillCard extends StatelessWidget {
   final BillModel bill;
@@ -148,43 +148,30 @@ Widget _buildLogo() {
     );
   }
 
-Widget _buildStatus() {
-    const buttonWidth = 120.0;
-
-    if (bill.flipperConfig != null) {
-      return SizedBox(
-        width: buttonWidth,
-        child: Center(
-          child: FlipperTextWidget(
-            config: bill.flipperConfig!,
-            fallbackText: bill.status,
-            textStyle: const TextStyle(
-              fontSize: 10,
-              color: Colors.red,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-      );
-    }
-
+  Widget _buildStatus() {
     return SizedBox(
-      width: buttonWidth,
+      width: 120,
       child: Center(
-        child: Text(
-          bill.status.toLowerCase(),
-          style: const TextStyle(
-            fontSize: 10,
-            color: Colors.red,
-            fontWeight: FontWeight.bold,
-          ),
-          textAlign: TextAlign.center,
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
+        child: bill.flipperConfig != null
+            ? FlipperTextWidget(
+                config: bill.flipperConfig!,
+                fallbackText: bill.status,
+              )
+            : Text(
+                bill.status.toLowerCase(),
+                style: const TextStyle(
+                  fontSize: 10,
+                  color: Colors.red,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
       ),
     );
   }
+
   String _formatAmount(String amount) {
     String cleanAmount = amount.replaceAll(RegExp(r'[₹,\s]'), '');
     double? value = double.tryParse(cleanAmount);

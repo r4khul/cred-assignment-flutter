@@ -35,6 +35,7 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
   bool _isFadingOut = false;
   bool _isFadingIn = false;
   bool _isShowingText = true;
+  bool _isResetting = false;
 
   @override
   void initState() {
@@ -42,8 +43,6 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
     _setupAnimations();
     _startDisplayTimer();
   }
-
-  
 
   void _setupAnimations() {
     _controller = AnimationController(
@@ -54,22 +53,34 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
     _fadeOut = Tween<double>(
       begin: 1.0,
       end: 0.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOutCubic,
+    ));
 
     _fadeIn = Tween<double>(
       begin: 0.0,
       end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOutCubic,
+    ));
 
     _slideOut = Tween<double>(
       begin: 0.0,
       end: -30.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOutCubic,
+    ));
 
     _slideIn = Tween<double>(
       begin: 30.0,
       end: 0.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+    ).animate(CurvedAnimation(
+      parent: _controller,
+      curve: Curves.easeInOutCubic,
+    ));
 
     _controller.addStatusListener((status) {
       if (status == AnimationStatus.completed && _isFadingOut) {
@@ -84,7 +95,15 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
     if (widget.config.texts.length <= 1) return;
 
     final flipCount = widget.config.flipCount;
-    if (flipCount > 0 && _completedFlips >= flipCount) return;
+    if (flipCount > 0 && _completedFlips >= flipCount) {
+      _displayTimer?.cancel();
+      _displayTimer = Timer(widget.config.displayDuration, () {
+        if (!mounted) return;
+        _isResetting = true;
+        _startFadeOut();
+      });
+      return;
+    }
 
     _displayTimer?.cancel();
     _displayTimer = Timer(widget.config.displayDuration, () {
@@ -98,6 +117,8 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
       _isFadingOut = true;
       _isShowingText = false;
     });
+
+    _controller.duration = const Duration(milliseconds: 400);
     _controller.forward(from: 0.0);
   }
 
@@ -110,22 +131,32 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
     _transitionTimer = Timer(const Duration(milliseconds: 150), () {
       if (!mounted) return;
 
-      _targetIndex = (_currentIndex + 1) % widget.config.texts.length;
+      if (_isResetting) {
+        _targetIndex = 0;
+        _isResetting = false;
+      } else {
+        _targetIndex = (_currentIndex + 1) % widget.config.texts.length;
+      }
 
       setState(() {
         _isFadingIn = true;
       });
 
+      _controller.duration = const Duration(milliseconds: 400);
       _controller.forward(from: 0.0);
     });
   }
 
-void _completeTransition() {
+  void _completeTransition() {
     final newIndex = _targetIndex!;
 
     if (newIndex == widget.config.texts.length - 1 &&
         _currentIndex < newIndex) {
       _completedFlips++;
+    }
+
+    if (newIndex == 0 && _currentIndex == widget.config.texts.length - 1) {
+      _completedFlips = 0;
     }
 
     setState(() {
@@ -147,11 +178,23 @@ void _completeTransition() {
     super.dispose();
   }
 
+  Color _getTextColor(String text) {
+    return text.toLowerCase().contains('due') ? Colors.red : Colors.green;
+  }
+
+  TextStyle _getTextStyle(String text) {
+    return TextStyle(
+      fontSize: 10,
+      color: _getTextColor(text),
+      fontWeight: FontWeight.bold,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (widget.config.texts.isEmpty) {
       return Text(
-        widget.fallbackText.toLowerCase(),
+        widget.fallbackText,
         style: widget.textStyle,
         textAlign: TextAlign.center,
         maxLines: 2,
@@ -159,7 +202,7 @@ void _completeTransition() {
       );
     }
 
-    final currentText = widget.config.texts[_currentIndex].toLowerCase();
+    final currentText = widget.config.texts[_currentIndex];
 
     return SizedBox(
       height: 16,
@@ -177,7 +220,7 @@ void _completeTransition() {
                       opacity: _isFadingOut ? _fadeOut.value : 1.0,
                       child: Text(
                         currentText,
-                        style: widget.textStyle,
+                        style: _getTextStyle(currentText),
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -190,8 +233,8 @@ void _completeTransition() {
                     child: Opacity(
                       opacity: _fadeIn.value,
                       child: Text(
-                        widget.config.texts[_targetIndex!].toLowerCase(),
-                        style: widget.textStyle,
+                        widget.config.texts[_targetIndex!],
+                        style: _getTextStyle(widget.config.texts[_targetIndex!]),
                         textAlign: TextAlign.center,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
