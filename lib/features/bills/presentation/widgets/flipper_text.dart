@@ -30,6 +30,7 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
   int? _targetIndex;
   Timer? _displayTimer;
   Timer? _transitionTimer;
+  int _completedFlips = 0;
 
   bool _isFadingOut = false;
   bool _isFadingIn = false;
@@ -41,6 +42,8 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
     _setupAnimations();
     _startDisplayTimer();
   }
+
+  
 
   void _setupAnimations() {
     _controller = AnimationController(
@@ -80,6 +83,9 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
   void _startDisplayTimer() {
     if (widget.config.texts.length <= 1) return;
 
+    final flipCount = widget.config.flipCount;
+    if (flipCount > 0 && _completedFlips >= flipCount) return;
+
     _displayTimer?.cancel();
     _displayTimer = Timer(widget.config.displayDuration, () {
       if (!mounted) return;
@@ -114,11 +120,18 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
     });
   }
 
-  void _completeTransition() {
+void _completeTransition() {
+    final newIndex = _targetIndex!;
+
+    if (newIndex == widget.config.texts.length - 1 &&
+        _currentIndex < newIndex) {
+      _completedFlips++;
+    }
+
     setState(() {
       _isFadingIn = false;
       _isShowingText = true;
-      _currentIndex = _targetIndex!;
+      _currentIndex = newIndex;
       _targetIndex = null;
     });
 
