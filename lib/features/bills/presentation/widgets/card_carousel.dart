@@ -216,7 +216,6 @@ Widget _buildCardStack() {
       onVerticalDragEnd: _onVerticalDragEnd,
       child: Container(
         height: (_bottomPos * 2) + _stackOffset * 2 + 60,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
