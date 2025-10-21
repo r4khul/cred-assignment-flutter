@@ -232,14 +232,16 @@ Widget _buildCardStack() {
               ),
             ],
           ),
-          child: AnimatedBuilder(
-            animation: _animation,
-            builder: (context, _) {
-              return Stack(
-                clipBehavior: Clip.none,
-                children: _buildCardLayers(),
-              );
-            },
+          child: RepaintBoundary(
+            child: AnimatedBuilder(
+              animation: _animation,
+              builder: (context, _) {
+                return Stack(
+                  clipBehavior: Clip.none,
+                  children: _buildCardLayers(),
+                );
+              },
+            ),
           ),
         ),
       ),

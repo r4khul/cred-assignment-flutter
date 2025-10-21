@@ -206,13 +206,14 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
 
     return SizedBox(
       height: 16,
-      child: ClipRect(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            return Stack(
-              alignment: Alignment.center,
-              children: [
+      child: RepaintBoundary(
+        child: ClipRect(
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) {
+              return Stack(
+                alignment: Alignment.center,
+                children: [
                 if (_isShowingText || _isFadingOut)
                   Transform.translate(
                     offset: Offset(0, _isFadingOut ? _slideOut.value : 0.0),
@@ -241,9 +242,10 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget>
                       ),
                     ),
                   ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
