@@ -214,19 +214,19 @@ Widget _buildCardStack() {
       onVerticalDragStart: _onVerticalDragStart,
       onVerticalDragUpdate: _onVerticalDragUpdate,
       onVerticalDragEnd: _onVerticalDragEnd,
-      child: Container(
+      child: SizedBox(
         height: (_bottomPos * 2) + _stackOffset * 2 + 60,
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
             boxShadow: [
               BoxShadow(
-                color: Colors.grey.withOpacity(0.08),
+                color: Colors.grey.withValues(alpha: 0.08),
                 blurRadius: 15.0,
                 offset: const Offset(0, 2),
               ),
               BoxShadow(
-                color: Colors.grey.withOpacity(0.04),
+                color: Colors.grey.withValues(alpha: 0.04),
                 blurRadius: 25.0,
                 offset: const Offset(0, 4),
               ),

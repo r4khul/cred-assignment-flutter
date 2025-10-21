@@ -15,7 +15,7 @@ class BillCard extends StatelessWidget {
     final shadows = stackPosition > 0
         ? [
             BoxShadow(
-              color: Colors.black.withOpacity(0.03 + (stackPosition * 0.01)),
+              color: Colors.black.withValues(alpha: 0.03 + (stackPosition * 0.01)),
               blurRadius: 6.0 + (stackPosition * 1.0),
               offset: Offset(0, 1.0 + stackPosition * 0.3),
             ),
