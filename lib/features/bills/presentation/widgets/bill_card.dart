@@ -1,3 +1,5 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:credbills/core/utils/color_utils.dart';
 import 'package:flutter/material.dart';
 import '../../data/models/bill_model.dart';
 
@@ -73,8 +75,42 @@ class BillCard extends StatelessWidget {
       ),
     );
   }
+Widget _buildLogo() {
+    final bgColor = ColorUtils.parseHex(bill.logoBgColor) ?? Colors.white;
 
-  Widget _buildLogo() {
+    if (bill.logoUrl != null && bill.logoUrl!.isNotEmpty) {
+      return Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: bgColor,
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.grey.shade200, width: 0.5),
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: CachedNetworkImage(
+            imageUrl: bill.logoUrl!,
+            fit: BoxFit.contain,
+            placeholder: (context, url) => Container(
+              color: bgColor,
+              child: const Center(
+                child: SizedBox(
+                  width: 16,
+                  height: 16,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
+            ),
+            errorWidget: (context, url, error) => Container(
+              color: bgColor,
+              child: const Icon(Icons.image_not_supported_outlined, size: 20),
+            ),
+          ),
+        ),
+      );
+    }
+
     return Container(
       width: 40,
       height: 40,
