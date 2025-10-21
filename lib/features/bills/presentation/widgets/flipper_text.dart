@@ -18,32 +18,119 @@ class FlipperTextWidget extends StatefulWidget {
   State<FlipperTextWidget> createState() => _FlipperTextWidgetState();
 }
 
-class _FlipperTextWidgetState extends State<FlipperTextWidget> {
+class _FlipperTextWidgetState extends State<FlipperTextWidget>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _fadeOut;
+  late Animation<double> _fadeIn;
+  late Animation<double> _slideOut;
+  late Animation<double> _slideIn;
+
   int _currentIndex = 0;
-  Timer? _timer;
+  int? _targetIndex;
+  Timer? _displayTimer;
+  Timer? _transitionTimer;
+
+  bool _isFadingOut = false;
+  bool _isFadingIn = false;
+  bool _isShowingText = true;
 
   @override
   void initState() {
     super.initState();
-    _startTimer();
+    _setupAnimations();
+    _startDisplayTimer();
   }
 
-  void _startTimer() {
-    if (widget.config.texts.length <= 1) return;
+  void _setupAnimations() {
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 400),
+    );
 
-    _timer?.cancel();
-    _timer = Timer.periodic(widget.config.displayDuration, (timer) {
-      if (mounted) {
-        setState(() {
-          _currentIndex = (_currentIndex + 1) % widget.config.texts.length;
-        });
+    _fadeOut = Tween<double>(
+      begin: 1.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+
+    _fadeIn = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+
+    _slideOut = Tween<double>(
+      begin: 0.0,
+      end: -30.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+
+    _slideIn = Tween<double>(
+      begin: 30.0,
+      end: 0.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut));
+
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed && _isFadingOut) {
+        _startFadeIn();
+      } else if (status == AnimationStatus.completed && _isFadingIn) {
+        _completeTransition();
       }
     });
   }
 
+  void _startDisplayTimer() {
+    if (widget.config.texts.length <= 1) return;
+
+    _displayTimer?.cancel();
+    _displayTimer = Timer(widget.config.displayDuration, () {
+      if (!mounted) return;
+      _startFadeOut();
+    });
+  }
+
+  void _startFadeOut() {
+    setState(() {
+      _isFadingOut = true;
+      _isShowingText = false;
+    });
+    _controller.forward(from: 0.0);
+  }
+
+  void _startFadeIn() {
+    setState(() {
+      _isFadingOut = false;
+    });
+
+    _transitionTimer?.cancel();
+    _transitionTimer = Timer(const Duration(milliseconds: 150), () {
+      if (!mounted) return;
+
+      _targetIndex = (_currentIndex + 1) % widget.config.texts.length;
+
+      setState(() {
+        _isFadingIn = true;
+      });
+
+      _controller.forward(from: 0.0);
+    });
+  }
+
+  void _completeTransition() {
+    setState(() {
+      _isFadingIn = false;
+      _isShowingText = true;
+      _currentIndex = _targetIndex!;
+      _targetIndex = null;
+    });
+
+    _controller.reset();
+    _startDisplayTimer();
+  }
+
   @override
   void dispose() {
-    _timer?.cancel();
+    _displayTimer?.cancel();
+    _transitionTimer?.cancel();
+    _controller.dispose();
     super.dispose();
   }
 
@@ -59,12 +146,50 @@ class _FlipperTextWidgetState extends State<FlipperTextWidget> {
       );
     }
 
-    return Text(
-      widget.config.texts[_currentIndex].toLowerCase(),
-      style: widget.textStyle,
-      textAlign: TextAlign.center,
-      maxLines: 2,
-      overflow: TextOverflow.ellipsis,
+    final currentText = widget.config.texts[_currentIndex].toLowerCase();
+
+    return SizedBox(
+      height: 16,
+      child: ClipRect(
+        child: AnimatedBuilder(
+          animation: _controller,
+          builder: (context, _) {
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                if (_isShowingText || _isFadingOut)
+                  Transform.translate(
+                    offset: Offset(0, _isFadingOut ? _slideOut.value : 0.0),
+                    child: Opacity(
+                      opacity: _isFadingOut ? _fadeOut.value : 1.0,
+                      child: Text(
+                        currentText,
+                        style: widget.textStyle,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+                if (_isFadingIn && _targetIndex != null)
+                  Transform.translate(
+                    offset: Offset(0, _slideIn.value),
+                    child: Opacity(
+                      opacity: _fadeIn.value,
+                      child: Text(
+                        widget.config.texts[_targetIndex!].toLowerCase(),
+                        style: widget.textStyle,
+                        textAlign: TextAlign.center,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ),
     );
   }
 }
